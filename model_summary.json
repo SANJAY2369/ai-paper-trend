@@ -1,0 +1,43 @@
+{
+  "source": "fallback",
+  "papers_count": 100,
+  "topics": [
+    [
+      "ai",
+      "distillation",
+      "learning",
+      "nlp",
+      "security",
+      "healthcare"
+    ],
+    [
+      "control",
+      "learning",
+      "robotics",
+      "bioinformatics",
+      "edge",
+      "optimization"
+    ],
+    [
+      "graph",
+      "optimization",
+      "tech",
+      "speech",
+      "ml",
+      "computer"
+    ]
+  ],
+  "trend_history": {
+    "2015": 10,
+    "2016": 10,
+    "2017": 10,
+    "2018": 10,
+    "2019": 10,
+    "2020": 10,
+    "2021": 10,
+    "2022": 10,
+    "2023": 10,
+    "2024": 10
+  },
+  "growth_estimate": 0.0
+}

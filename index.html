@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Research Trend Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="cursor-glow"></div>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-card">
+        <div class="loading-spinner"></div>
+        <h3>Preparing your AI research command center</h3>
+        <p>Curating insights, patterns, and recommendations...</p>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+          <div>
+            <h2>Insight Forge</h2>
+            <p>Research Intelligence</p>
+          </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button>
+          <button class="nav-item" data-target="search"><i class="fa-solid fa-magnifying-glass"></i><span>Smart Search</span></button>
+          <button class="nav-item" data-target="recommendations"><i class="fa-solid fa-sparkles"></i><span>AI Recommendations</span></button>
+          <button class="nav-item" data-target="analytics"><i class="fa-solid fa-chart-line"></i><span>Trend Analytics</span></button>
+          <button class="nav-item" data-target="gaps"><i class="fa-solid fa-bolt"></i><span>Research Gaps</span></button>
+          <button class="nav-item" data-target="authors"><i class="fa-solid fa-users"></i><span>Authors Intelligence</span></button>
+          <button class="nav-item" data-target="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="footer-pill">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI assistance online</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Advanced Interactive Dashboard</p>
+            <h1>AI Research Trend Analyzer</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+            <div class="notification-wrapper">
+              <button class="icon-btn" id="notifyToggle" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+              <div class="notification-panel glass-panel" id="notificationPanel">
+                <h4>New alerts</h4>
+                <div class="notification-item"><strong>2 fresh clusters</strong><span>Emerging around multimodal reasoning</span></div>
+                <div class="notification-item"><strong>Author signal spike</strong><span>Dr. Lin’s papers gained momentum</span></div>
+              </div>
+            </div>
+            <button class="icon-btn voice-btn" id="voiceSearchBtn" aria-label="Voice search"><i class="fa-solid fa-microphone"></i></button>
+          </div>
+        </header>
+
+        <section class="page-section active" id="dashboard">
+          <div class="hero glass-panel">
+            <div>
+              <p class="eyebrow">Live overview</p>
+              <h2>Explore momentum across frontier research</h2>
+              <p>Track the pulse of AI discovery with an elegant command center built for rapid insight.</p>
+            </div>
+            <button class="primary-btn" data-target="search">Open smart search</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card glass-panel">
+              <div class="card-top">
+                <span class="card-icon"><i class="fa-solid fa-file-lines"></i></span>
+                <span class="status-pill">+12.4%</span>
+              </div>
+              <h3 data-counter="papers">0</h3>
+              <p>Total Papers</p>
+              <div class="mini-chart">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar"></div>
+                <div class="mini-bar active"></div>
+              </div>
+            </article>
+            <article class="stat-card glass-panel insight-card">
+              <div class="card-top">
+                <span class="card-icon"><i class="fa-solid fa-brain"></i></span>
+                <span class="status-pill">AI match</span>
+              </div>
+              <h3 id="similarityScore">0%</h3>
+              <p>Paper Similarity Score</p>
+              <div class="mini-chart">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar"></div>
+              </div>
+            </article>
+            <article class="stat-card glass-panel">
+              <div class="card-top">
+                <span class="card-icon"><i class="fa-solid fa-user-graduate"></i></span>
+                <span class="status-pill">Top tier</span>
+              </div>
+              <h3 data-counter="authors">0</h3>
+              <p>Authors</p>
+              <div class="mini-chart">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar"></div>
+              </div>
+            </article>
+            <article class="stat-card glass-panel">
+              <div class="card-top">
+                <span class="card-icon"><i class="fa-solid fa-tags"></i></span>
+                <span class="status-pill">Diverse</span>
+              </div>
+              <h3 data-counter="categories">0</h3>
+              <p>Categories</p>
+              <div class="mini-chart">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+              </div>
+            </article>
+            <article class="stat-card glass-panel">
+              <div class="card-top">
+                <span class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                <span class="status-pill">Momentum</span>
+              </div>
+              <h3 data-counter="growth">0%</h3>
+              <p>Growth Rate</p>
+              <div class="mini-chart">
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+                <div class="mini-bar active"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="glass-panel insight-panel" id="paperOfDay"></article>
+            <article class="glass-panel insight-panel" id="trendingTopics"></article>
+            <article class="glass-panel insight-panel" id="recentViews"></article>
+            <article class="glass-panel insight-panel" id="savedPapers"></article>
+          </div>
+        </section>
+
+        <section class="page-section" id="search">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Intelligent search</p>
+              <h2>Discover papers in seconds</h2>
+            </div>
+            <div class="search-box-wrap">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="" autocomplete="off" />
+                <div class="suggestions" id="suggestions"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters glass-panel">
+            <label>
+              <span>Year</span>
+              <select id="yearFilter"><option value="">All years</option></select>
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="categoryFilter"><option value="">All categories</option></select>
+            </label>
+            <label>
+              <span>Author</span>
+              <select id="authorFilter"><option value="">All authors</option></select>
+            </label>
+          </div>
+
+          <div class="search-tools glass-panel">
+            <div class="chip-row">
+              <button class="chip-btn active" data-quick="all">All Papers</button>
+              <button class="chip-btn" data-quick="saved">Saved</button>
+              <button class="chip-btn" data-quick="recent">Recent</button>
+              <button class="chip-btn" data-quick="multimodal">Multimodal</button>
+            </div>
+            <div class="history-list" id="searchHistory"></div>
+          </div>
+
+          <div class="results-grid" id="resultsGrid"></div>
+        </section>
+
+        <section class="page-section" id="recommendations">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Simulated AI guidance</p>
+              <h2>Context-aware paper recommendations</h2>
+            </div>
+          </div>
+          <div class="recommendation-grid" id="recommendationFeed"></div>
+        </section>
+
+        <section class="page-section" id="analytics">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Charting layer</p>
+              <h2>Trend analytics</h2>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <div class="glass-panel chart-card"><canvas id="lineChart"></canvas></div>
+            <div class="glass-panel chart-card"><canvas id="barChart"></canvas></div>
+            <div class="glass-panel chart-card"><canvas id="pieChart"></canvas></div>
+            <div class="glass-panel chart-card" id="heatmapCard">
+              <div class="card-head-row">
+                <h3>Research Activity Heatmap</h3>
+                <span class="status-pill">Live</span>
+              </div>
+              <div class="heatmap" id="heatmap"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section" id="gaps">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Research opportunity map</p>
+              <h2>Low research areas</h2>
+            </div>
+          </div>
+          <div class="gap-grid" id="gapGrid"></div>
+        </section>
+
+        <section class="page-section" id="authors">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Author intelligence</p>
+              <h2>Top voices in the ecosystem</h2>
+            </div>
+          </div>
+          <div class="authors-grid" id="authorsGrid"></div>
+        </section>
+
+        <section class="page-section" id="settings">
+          <div class="section-head glass-panel">
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h2>Customization and workspace settings</h2>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="glass-panel settings-card">
+              <h3>Appearance</h3>
+              <p>Switch between luminous dark mode and daylight clarity.</p>
+              <button class="primary-btn" id="settingsThemeBtn">Toggle theme</button>
+            </div>
+            <div class="glass-panel settings-card">
+              <h3>Search Assist</h3>
+              <p>Use voice search to discover papers without typing.</p>
+              <button class="primary-btn" id="settingsVoiceBtn">Try voice search</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="chat-widget glass-panel" id="chatWidget">
+      <div class="chat-header">
+        <div>
+          <p class="eyebrow">AI copilot</p>
+          <h3>Nova</h3>
+        </div>
+        <button id="chatToggle"><i class="fa-solid fa-comments"></i></button>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-bubble bot">I can help surface rising topics and nearby literature.</div>
+      </div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Ask about a trend..." />
+        <button id="chatSend"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <div class="modal" id="paperModal">
+      <div class="modal-content glass-panel">
+        <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

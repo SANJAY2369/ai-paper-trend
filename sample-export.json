@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "title": "My trained paper result",
+    "author": "Your Name",
+    "year": 2024,
+    "category": "NLP",
+    "keywords": ["nlp", "transformer", "fine-tuning"]
+  }
+]
